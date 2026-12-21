@@ -627,7 +627,7 @@ server <- function(input, output, session) {
   output$map <- renderLeaflet({
     leaflet() %>%
       addTiles(group = "OpenStreetMap") %>% 
-      addProviderTiles(providers$CartoDB.Positron, group = "CartoDB Positron") %>%
+      addProviderTiles(providers$Esri.WorldGrayCanvas, group = "Grey Canvas") %>%
       setView(lng = -105.05, lat = 40.53, zoom = 12) %>% 
       addPolygons(
         data = nat_areas,
@@ -639,7 +639,7 @@ server <- function(input, output, session) {
           str_to_title(NA_NAME))
       ) %>% 
       addLayersControl(
-        baseGroups = c("CartoDB Positron", "OpenStreetMap"),
+        baseGroups = c("Grey Canvas", "OpenStreetMap"),
         overlayGroups = c("Natural Areas"),
         options = layersControlOptions(collapsed = TRUE)
       ) %>% 
